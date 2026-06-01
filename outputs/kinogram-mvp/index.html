@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kinogram MVP</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="auth-shell" id="authShell">
+      <section class="auth-panel">
+        <div class="brand-mark">K</div>
+        <h1>Kinogram</h1>
+        <p>Лента, чаты, музыка и кино в одном приватном пространстве для друзей.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Авторизация">
+          <button class="auth-tab active" type="button" data-auth-tab="login">Вход</button>
+          <button class="auth-tab" type="button" data-auth-tab="register">Регистрация</button>
+        </div>
+        <form class="auth-form active" id="loginForm">
+          <label>
+            Почта или ник
+            <input required autocomplete="username" value="maria" />
+          </label>
+          <label>
+            Пароль
+            <input required type="password" autocomplete="current-password" value="123456" />
+          </label>
+          <button class="primary-action" type="submit">Войти</button>
+        </form>
+        <form class="auth-form" id="registerForm">
+          <label>
+            Имя
+            <input required autocomplete="name" placeholder="Например, Маша" />
+          </label>
+          <label>
+            Почта
+            <input required type="email" autocomplete="email" placeholder="you@mail.com" />
+          </label>
+          <label>
+            Пароль
+            <input required type="password" autocomplete="new-password" placeholder="Минимум 6 символов" />
+          </label>
+          <button class="primary-action" type="submit">Создать аккаунт</button>
+        </form>
+      </section>
+      <aside class="auth-preview" aria-label="Превью Kinogram">
+        <img src="assets/media-collage.png" alt="Коллаж медиа-контента" />
+      </aside>
+    </div>
+
+    <main class="app-shell hidden" id="appShell">
+      <nav class="sidebar" aria-label="Основная навигация">
+        <div class="sidebar-brand">
+          <span class="brand-mark small">K</span>
+          <strong>Kinogram</strong>
+        </div>
+        <button class="nav-item active" type="button" data-view="feed" title="Лента">
+          <span aria-hidden="true">⌂</span><span>Лента</span>
+        </button>
+        <button class="nav-item" type="button" data-view="chats" title="Чаты">
+          <span aria-hidden="true">✉</span><span>Чаты</span>
+        </button>
+        <button class="nav-item" type="button" data-view="media" title="Кино и музыка">
+          <span aria-hidden="true">▶</span><span>Медиа</span>
+        </button>
+        <button class="nav-item" type="button" data-view="profile" title="Профиль">
+          <span aria-hidden="true">●</span><span>Профиль</span>
+        </button>
+        <button class="nav-item ghost" type="button" id="logoutButton" title="Выйти">
+          <span aria-hidden="true">↩</span><span>Выйти</span>
+        </button>
+      </nav>
+
+      <section class="main-stage">
+        <header class="topbar">
+          <label class="search">
+            <span aria-hidden="true">⌕</span>
+            <input id="globalSearch" placeholder="Поиск друзей, фильмов, музыки" />
+          </label>
+          <button class="icon-button" type="button" id="newPostShortcut" title="Новый пост">＋</button>
+        </header>
+
+        <section class="view active" id="feedView" aria-label="Лента">
+          <form class="composer" id="postForm">
+            <textarea id="postText" rows="3" placeholder="Что покажем друзьям сегодня?"></textarea>
+            <div class="composer-row">
+              <label class="file-chip">
+                <input id="postFile" type="file" accept="image/*,video/*" />
+                Фото/видео
+              </label>
+              <button class="primary-action compact" type="submit">Опубликовать</button>
+            </div>
+          </form>
+          <div class="feed-list" id="feedList"></div>
+        </section>
+
+        <section class="view" id="chatsView" aria-label="Чаты">
+          <div class="chat-layout">
+            <aside class="chat-list" id="chatList"></aside>
+            <article class="chat-room">
+              <header class="chat-header">
+                <div>
+                  <strong id="chatTitle">Аня</strong>
+                  <span id="chatStatus">онлайн</span>
+                </div>
+                <button class="icon-button" type="button" title="Звонок">☎</button>
+              </header>
+              <div class="messages" id="messages"></div>
+              <form class="message-form" id="messageForm">
+                <input id="messageInput" placeholder="Написать сообщение" />
+                <button class="icon-button send" type="submit" title="Отправить">➤</button>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="mediaView" aria-label="Медиа">
+          <div class="media-hero">
+            <img src="assets/media-collage.png" alt="Коллекция кино, сериалов и музыки" />
+            <div>
+              <span class="eyebrow">вечерний режим</span>
+              <h2>Смотреть и слушать вместе</h2>
+              <p>Подборки фильмов, сериалов, клипов и треков прямо рядом с чатами.</p>
+              <button class="primary-action compact" type="button" id="startWatchParty">Запустить просмотр</button>
+              <p class="inline-status" id="watchInlineStatus">Комната еще не запущена.</p>
+            </div>
+          </div>
+          <div class="media-grid" id="mediaGrid"></div>
+        </section>
+
+        <section class="view" id="profileView" aria-label="Профиль">
+          <div class="profile-head">
+            <div class="avatar large">М</div>
+            <div>
+              <h2>Мария Волкова</h2>
+              <p>@maria · тестовый профиль основателя</p>
+            </div>
+            <button class="secondary-action" type="button">Редактировать</button>
+          </div>
+          <div class="profile-stats">
+            <span><strong>128</strong> друзей</span>
+            <span><strong>34</strong> поста</span>
+            <span><strong>19</strong> плейлистов</span>
+          </div>
+          <div class="profile-section">
+            <h3>О проекте</h3>
+            <p>Приватная социальная платформа для друзей: общение, лента, фото, видео, совместные просмотры и музыка.</p>
+          </div>
+        </section>
+      </section>
+
+      <aside class="right-rail">
+        <section class="mini-player">
+          <span class="eyebrow">сейчас играет</span>
+          <strong id="trackName">Midnight Messages</strong>
+          <div class="player-row">
+            <button class="icon-button" type="button" id="playButton" title="Пауза">Ⅱ</button>
+            <div class="progress"><span id="trackProgress"></span></div>
+          </div>
+        </section>
+        <section class="friend-panel">
+          <h3>Друзья онлайн</h3>
+          <div id="friendsOnline"></div>
+        </section>
+        <section class="watch-panel">
+          <h3>Совместный просмотр</h3>
+          <p id="watchStatus">Комната еще не запущена.</p>
+        </section>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
